@@ -7,6 +7,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.10.1] - 2026-12-23
+
+### Changed
+
+- **Breaking:** Fetch `--issues` only through the `gh` CLI; a GitHub token without `gh` no longer works ([setup](https://github.com/kiloloop/agent-estimate#manual)).
+- Require the `gh` CLI on self-hosted Action runners ([GitHub Action](https://github.com/kiloloop/agent-estimate#github-action)).
+- Estimate pull request numbers passed to `--issues`, which token users saw skipped ([setup](https://github.com/kiloloop/agent-estimate#manual)).
+- Let Claude use the estimate skill without a typed `/estimate` ([Claude Code plugin](https://github.com/kiloloop/agent-estimate#claude-code-plugin)).
+- Move the skill files to `skills/estimate/SKILL.md` and `integrations/codex/SKILL.md` ([skill layout](https://github.com/kiloloop/agent-estimate#skill-layout)).
+- Point the `production` alias at GPT-6.2 Sol ([reliability policy defaults](https://github.com/kiloloop/agent-estimate#reliability-policy-defaults)).
+- Use GPT-6.2 Astra for the Codex aliases and Codex frontier estimates ([reliability policy defaults](https://github.com/kiloloop/agent-estimate#reliability-policy-defaults)).
+
+### Added
+
+- Add a 90-minute local reliability policy for GPT-6.2 Astra ([reliability policy defaults](https://github.com/kiloloop/agent-estimate#reliability-policy-defaults)).
+- Add a 60-minute local reliability policy for GPT-6.2 Sol ([reliability policy defaults](https://github.com/kiloloop/agent-estimate#reliability-policy-defaults)).
+- Add a 30-minute local reliability policy for GPT-6.1 Terra ([reliability policy defaults](https://github.com/kiloloop/agent-estimate#reliability-policy-defaults)).
+
 ## [0.10.0] - 2026-10-25
 
 ### Changed
@@ -212,6 +230,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Modifier flags: `--warm-context`, `--spec-clarity`, `--issues`
 - PyPI package: `pip install agent-estimate`
 
+[0.10.1]: https://github.com/kiloloop/agent-estimate/releases/tag/v0.10.1
 [0.10.0]: https://github.com/kiloloop/agent-estimate/releases/tag/v0.10.0
 [0.9.0]: https://github.com/kiloloop/agent-estimate/releases/tag/v0.9.0
 [0.8.0]: https://github.com/kiloloop/agent-estimate/releases/tag/v0.8.0

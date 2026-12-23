@@ -40,38 +40,31 @@ class TestPluginManifest:
             f"version.py ({__version__})"
         )
 
-    def test_plugin_json_skills_paths_resolve(self):
-        """Every plugin.json 'skills' entry must contain a SKILL.md (#29).
-
-        The v0.7.0 restructure moved SKILL.md out of the default
-        skills/<name>/SKILL.md scan path with no test failing; the 'skills'
-        field is now the only thing making the plugin's skill discoverable.
-        """
+    def test_plugin_json_relies_on_default_skill_scan(self):
+        """skills/<name>/SKILL.md loads by default; a 'skills' key adds a second path."""
         data = json.loads(self.plugin_json.read_text())
-        skills = data.get("skills")
-        assert skills, (
-            "plugin.json must declare 'skills' — the multi-runtime layout has "
-            "no skills/<name>/SKILL.md for the default plugin scan to find"
-        )
-        entries = [skills] if isinstance(skills, str) else skills
-        for entry in entries:
-            skill_md = ROOT / entry / "SKILL.md"
-            assert skill_md.is_file(), (
-                f"plugin.json skills entry {entry!r} must resolve to a "
-                f"directory containing SKILL.md (checked {skill_md})"
-            )
+        assert "skills" not in data
+
+    def test_plugin_json_uses_documented_listing_keys(self):
+        data = json.loads(self.plugin_json.read_text())
+        assert data["documentationUrl"].startswith("https://")
+        assert data["privacyPolicyUrl"].startswith("https://")
+        assert data["supportUrl"].startswith("https://")
+        assert not {"privacyPolicy", "support"} & data.keys()
+
+    def test_plugin_json_declares_the_only_host_it_reaches(self):
+        data = json.loads(self.plugin_json.read_text())
+        assert data["network"] == {"hosts": ["api.github.com"]}
 
 
 class TestSkillStructure:
-    """Tests for oacp-skills convention layout."""
+    """Tests for the plugin skill and the separately shipped Codex skill."""
 
     skill_dir = ROOT / "skills" / "estimate"
     skill_yaml = skill_dir / "skill.yaml"
-    skill_readme = skill_dir / "README.md"
     intent_md = skill_dir / "shared" / "INTENT.md"
-    claude_skill_md = skill_dir / "claude" / "SKILL.md"
-    codex_skill_md = skill_dir / "codex" / "SKILL.md"
-    old_flat_skill_md = skill_dir / "SKILL.md"
+    claude_skill_md = skill_dir / "SKILL.md"
+    codex_skill_md = ROOT / "integrations" / "codex" / "SKILL.md"
     old_src_skill_md = ROOT / "src" / "agent_estimate" / "skill" / "SKILL.md"
     old_agent_skill_md = ROOT / ".agent" / "skills" / "estimate" / "SKILL.md"
 
@@ -87,14 +80,11 @@ class TestSkillStructure:
         data = yaml.safe_load(self.skill_yaml.read_text())
         assert data["public_status"] == "public"
 
-    def test_skill_readme_exists(self):
-        assert self.skill_readme.exists(), "skills/estimate/README.md must exist"
-
     def test_shared_intent_exists(self):
         assert self.intent_md.exists(), "skills/estimate/shared/INTENT.md must exist"
 
     def test_claude_skill_md_exists(self):
-        assert self.claude_skill_md.exists(), "skills/estimate/claude/SKILL.md must exist"
+        assert self.claude_skill_md.exists(), "skills/estimate/SKILL.md must exist"
 
     def test_claude_skill_md_has_yaml_frontmatter(self):
         content = self.claude_skill_md.read_text()
@@ -116,7 +106,7 @@ class TestSkillStructure:
         pytest.fail("'name:' not found in frontmatter")
 
     def test_codex_skill_md_exists(self):
-        assert self.codex_skill_md.exists(), "skills/estimate/codex/SKILL.md must exist"
+        assert self.codex_skill_md.exists(), "integrations/codex/SKILL.md must exist"
 
     def test_codex_skill_md_has_yaml_frontmatter(self):
         content = self.codex_skill_md.read_text()
@@ -161,20 +151,30 @@ class TestSkillStructure:
         assert "name: estimate" in claude
         assert "name: estimate" in codex
 
-    def test_old_flat_skill_md_removed(self):
-        assert not self.old_flat_skill_md.exists(), (
-            "skills/estimate/SKILL.md must be removed — "
-            "canonical location is skills/estimate/claude/SKILL.md"
-        )
+    def test_every_skills_folder_holds_exactly_one_skill_md(self):
+        """The plugin directory scans skills/<name>/SKILL.md, one level deep."""
+        folders = [path for path in (ROOT / "skills").iterdir() if path.is_dir()]
+        expected = sorted(folder / "SKILL.md" for folder in folders)
+        assert sorted((ROOT / "skills").rglob("SKILL.md")) == expected
+
+    def test_claude_skill_can_be_invoked_by_the_model(self):
+        frontmatter = yaml.safe_load(self.claude_skill_md.read_text().split("---")[1])
+        assert "disable-model-invocation" not in frontmatter
+        assert "Use when" in frontmatter["description"]
+        assert len(frontmatter["description"]) <= 1536
+
+    def test_skills_leave_package_installs_to_the_readme(self):
+        for skill_md in (self.claude_skill_md, self.codex_skill_md):
+            assert "pip install" not in skill_md.read_text()
 
     def test_old_src_skill_md_removed(self):
         assert not self.old_src_skill_md.exists(), (
             "src/agent_estimate/skill/SKILL.md must be removed — "
-            "canonical location is skills/estimate/claude/SKILL.md"
+            "canonical location is skills/estimate/SKILL.md"
         )
 
     def test_old_agent_skill_md_removed(self):
         assert not self.old_agent_skill_md.exists(), (
             ".agent/skills/estimate/SKILL.md must be removed — "
-            "canonical location is skills/estimate/codex/SKILL.md"
+            "canonical location is integrations/codex/SKILL.md"
         )

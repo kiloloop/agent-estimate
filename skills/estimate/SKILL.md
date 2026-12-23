@@ -1,7 +1,6 @@
 ---
 name: estimate
-description: Estimate effort for AI coding agent tasks using PERT three-point estimation, provenance-labeled reliability policies, and wave planning.
-disable-model-invocation: true
+description: Calculate how long AI coding agents will take on software work, instead of guessing. Use when the user asks how long a coding task, a backlog, or a set of GitHub issues will take an agent (even one small task asked as a plain question), wants to size or schedule agent work before starting it, or wants to compare agent time with human time. Gives a best/likely/worst time range, a human-speed comparison, a warning when the work is too long for the chosen model, and a parallel plan for several tasks.
 ---
 
 # /estimate — AI Agent Effort Estimation
@@ -24,7 +23,7 @@ Run PERT three-point estimation with provenance-labeled reliability policies and
 
 ## Instructions
 
-When the user invokes this skill, follow these steps:
+Follow these steps when the user types `/estimate` or asks for an agent-time estimate in their own words. In the second case, treat the work they describe as the task description. Run `validate` or `calibrate` only when the user asks for it. `validate` stores the observation only when `--db` is passed.
 
 ### 1. Parse the invocation
 
@@ -87,7 +86,7 @@ Optionally pass `--db <path>` if provided. Default: `~/.agent-estimate/calibrati
 
 ### 3. Run the command
 
-Execute the CLI via Bash:
+Execute the CLI via Bash, passing the task description as one quoted argument:
 
 ```bash
 agent-estimate estimate "Add login button"
@@ -103,9 +102,15 @@ agent-estimate calibrate --db path/to/db
 
 Capture stdout and stderr. If the command exits non-zero, display the error message to the user.
 
+If `agent-estimate` is not installed, say so and point the user to the [install steps](https://github.com/kiloloop/agent-estimate#manual). Do not make up an estimate in its place.
+
 ### 4. Display output
 
 Display the CLI output directly to the user. No post-processing — the CLI handles formatting.
+
+JSON output, `validate` and `calibrate` results, and errors: show them first, with no summary above them.
+
+Estimate reports: open your answer with the tool's own expected time and range, even if you would plan for a different number. Put any view of your own after the tool's results, and say that it is yours. If the user asks for your own guess, give it.
 
 ## Examples
 
@@ -152,9 +157,9 @@ modifiers:
 
 ## Notes
 
-- Requires `agent-estimate` installed: `pip install agent-estimate` or `pip install -e .[dev]` in the repo.
+- Requires the `agent-estimate` CLI ([install steps](https://github.com/kiloloop/agent-estimate#manual)). `--issues` also requires the GitHub CLI (`gh`), signed in.
 - Default config uses bundled `default_agents.yaml`. Pass `--config` to override agent definitions.
 - `--review-mode` defaults to `standard` (15 m additive; clean 2x-LGTM). Use `complex` (25 m) for involved or security-sensitive review, `3-round` (35 m) for explicit 3-round cross-agent review, or `none` for self-merge workflows.
 - JSON output is available via `--format json`.
-- Over-threshold warnings compare friction-adjusted work only against provenance-labeled registry values. The shipped values are local reliability policy (unmeasured), not published METR horizons. Current model keys: `fable_5_1` (Fable 5.1, 90 m), `opus_5_5` (90 m), `gpt_6_astra` (90 m), `gpt_6_1_sol` (60 m), `gpt_6_sol` (60 m), `sonnet_5_5` (30 m), `gpt_6_luna` (15 m), `haiku_4_5` (15 m). Earlier keys (`opus_4_x`, `opus_4_7`, `opus_4_6`, `opus`, `sonnet_4_6`, `gpt_5` through `gpt_5_5`) remain accepted.
+- Over-threshold warnings compare friction-adjusted work only against provenance-labeled registry values. The shipped values are local reliability policy (unmeasured), not published METR horizons. Current model keys: `fable_5_1` (Fable 5.1, 90 m), `opus_5_5` (90 m), `gpt_6_2_astra` (90 m), `gpt_6_astra` (90 m), `gpt_6_2_sol` (60 m), `gpt_6_1_sol` (60 m), `gpt_6_sol` (60 m), `sonnet_5_5` (30 m), `gpt_6_1_terra` (30 m), `gpt_6_luna` (15 m), `haiku_4_5` (15 m). Earlier keys (`opus_4_x`, `opus_4_7`, `opus_4_6`, `opus`, `sonnet_4_6`, `gpt_5` through `gpt_5_5`) remain accepted.
 - Duration priors draw on 33 internal coding dispatches and 6 brainstorm dispatches; the report states that the estimate pipeline applies no SQLite calibration-store feedback.

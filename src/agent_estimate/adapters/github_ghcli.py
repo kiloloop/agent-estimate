@@ -1,4 +1,4 @@
-"""GitHub CLI adapter fallback for issue ingestion."""
+"""GitHub CLI adapter for issue ingestion."""
 
 from __future__ import annotations
 
@@ -164,16 +164,20 @@ class GitHubGhCliAdapter:
 
 def _run_gh(args: list[str]) -> str:
     try:
-        result = subprocess.run(args, check=False, capture_output=True, text=True)
+        result = subprocess.run(args, check=False, capture_output=True)
     except OSError as exc:
         raise GitHubAdapterError(
-            "gh CLI not found; install gh or set GITHUB_TOKEN",
+            "gh CLI not found; --issues needs it. Install it from https://cli.github.com "
+            "and sign in with: gh auth login",
         ) from exc
     if result.returncode != 0:
-        raise GitHubAdapterError(
-            f"gh command failed ({' '.join(args)}): {result.stderr.strip() or result.stdout.strip()}",
-        )
-    return result.stdout
+        detail = (result.stderr.strip() or result.stdout.strip()).decode("utf-8", errors="replace")
+        raise GitHubAdapterError(f"gh command failed ({' '.join(args)}): {detail}")
+    try:
+        # gh writes UTF-8 whatever the host locale is.
+        return result.stdout.decode("utf-8")
+    except UnicodeDecodeError as exc:
+        raise GitHubAdapterError(f"gh returned output that is not valid UTF-8: {exc}") from exc
 
 
 def _load_json(output: str, command: str) -> object:

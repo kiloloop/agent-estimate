@@ -14,7 +14,6 @@ import typer
 from agent_estimate.adapters.config_loader import load_config, load_default_config
 from agent_estimate.adapters.github_adapter import GitHubAdapterError
 from agent_estimate.adapters.github_ghcli import GitHubGhCliAdapter
-from agent_estimate.adapters.github_rest import GitHubRestAdapter
 from agent_estimate.adapters.spec_loader import (
     load_estimate_request,
     load_meter_table,
@@ -437,27 +436,8 @@ def _spec_config(request: EstimateRequest, cfg: EstimationConfig) -> EstimationC
 
 
 def _fetch_github_task_descriptions(repo: str, issue_numbers: list[int]) -> list[str]:
-    """Fetch GitHub issues using REST in token-only environments, otherwise gh CLI."""
-    errors: list[str] = []
-    if os.getenv("GITHUB_TOKEN"):
-        try:
-            return GitHubRestAdapter().fetch_task_descriptions_by_numbers(
-                repo,
-                issue_numbers,
-            )
-        except GitHubAdapterError as exc:
-            errors.append(f"REST API: {exc}")
-
-    try:
-        return GitHubGhCliAdapter().fetch_task_descriptions_by_numbers(
-            repo,
-            issue_numbers,
-        )
-    except GitHubAdapterError as exc:
-        if errors:
-            errors.append(f"gh CLI: {exc}")
-            raise GitHubAdapterError("; ".join(errors)) from exc
-        raise
+    """Fetch GitHub issues through the gh CLI, which owns authentication."""
+    return GitHubGhCliAdapter().fetch_task_descriptions_by_numbers(repo, issue_numbers)
 
 
 def _summarize_config_changes(

@@ -51,21 +51,24 @@ class _ThresholdRegistry(dict[str, float]):
         self.registry_version = registry_version
 
 _MODEL_KEY_ALIASES: dict[str, str] = {
-    # Current fleet (2026-10)
+    # Current fleet (2026-11)
     "fable_5_1": "fable_5_1",
     "fable": "fable_5_1",
     "claude_fable": "fable_5_1",
     "opus_5_5": "opus_5_5",
     "claude": "opus_5_5",
     "claude_opus": "opus_5_5",
+    "gpt_6_2_astra": "gpt_6_2_astra",
     "gpt_6_astra": "gpt_6_astra",
-    "codex": "gpt_6_astra",
-    "codex_latest": "gpt_6_astra",
+    "codex": "gpt_6_2_astra",
+    "codex_latest": "gpt_6_2_astra",
+    "gpt_6_2_sol": "gpt_6_2_sol",
     "gpt_6_1_sol": "gpt_6_1_sol",
     "gpt_6_sol": "gpt_6_sol",
-    "production": "gpt_6_1_sol",
+    "production": "gpt_6_2_sol",
     "sonnet_5_5": "sonnet_5_5",
     "sonnet": "sonnet_5_5",
+    "gpt_6_1_terra": "gpt_6_1_terra",
     "gpt_6_luna": "gpt_6_luna",
     "haiku_4_5": "haiku_4_5",
     "haiku": "haiku_4_5",
@@ -104,7 +107,7 @@ def _resolve_threshold_model_key(model_key: str, *, agent_name: str | None = Non
         if "claude" in normalized_agent:
             return "opus_5_5"
         if "codex" in normalized_agent:
-            return "gpt_6_astra"
+            return _MODEL_KEY_ALIASES["codex"]
 
     return normalized_model
 

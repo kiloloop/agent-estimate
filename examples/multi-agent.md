@@ -84,7 +84,7 @@ No tier corrections.
 
 ### Reliability Horizon Warnings
 
-- **Add known_debt.md as standard protocol memory file**: Work estimate (60.4m) exceeds gpt_6_1_sol local reliability policy (unmeasured) (60m). Consider splitting the task.
+- **Add known_debt.md as standard protocol memory file**: Work estimate (60.4m) exceeds gpt_6_2_sol local reliability policy (unmeasured) (60m). Consider splitting the task.
 
 
 ## What actually happened

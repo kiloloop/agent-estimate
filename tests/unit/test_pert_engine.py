@@ -246,8 +246,9 @@ class TestMetrThresholds:
         [
             ("claude", "opus_5_5", 90.0),
             ("opus_4_6", "opus_4_6", 90.0),
-            ("codex", "gpt_6_astra", 90.0),
-            ("production", "gpt_6_1_sol", 60.0),
+            ("codex", "gpt_6_2_astra", 90.0),
+            ("codex_latest", "gpt_6_2_astra", 90.0),
+            ("production", "gpt_6_2_sol", 60.0),
             ("gpt-5.3", "gpt_5_3", 60.0),
         ],
     )
@@ -257,8 +258,8 @@ class TestMetrThresholds:
         thresholds = {
             "opus_5_5": 90.0,
             "opus_4_6": 90.0,
-            "gpt_6_astra": 90.0,
-            "gpt_6_1_sol": 60.0,
+            "gpt_6_2_astra": 90.0,
+            "gpt_6_2_sol": 60.0,
             "gpt_5_3": 60.0,
         }
         result = check_metr_threshold(
@@ -276,9 +277,12 @@ class TestMetrThresholds:
             ("claude-sonnet-5-5", "sonnet_5_5", 30.0),
             ("claude-haiku-4-5", "haiku_4_5", 15.0),
             ("claude-haiku-4-5-20251001", "haiku_4_5", 15.0),
+            ("gpt-6.2-astra", "gpt_6_2_astra", 90.0),
             ("gpt-6-astra", "gpt_6_astra", 90.0),
+            ("gpt-6.2-sol", "gpt_6_2_sol", 60.0),
             ("gpt-6.1-sol", "gpt_6_1_sol", 60.0),
             ("gpt-6-sol", "gpt_6_sol", 60.0),
+            ("gpt-6.1-terra", "gpt_6_1_terra", 30.0),
             ("gpt-6-luna", "gpt_6_luna", 15.0),
         ],
     )
@@ -299,7 +303,7 @@ class TestMetrThresholds:
         thresholds = {
             "opus_5_5": 90.0,
             "opus_4_6": 90.0,
-            "gpt_6_astra": 90.0,
+            "gpt_6_2_astra": 90.0,
             "gpt_6_sol": 60.0,
         }
         claude_result = check_metr_threshold(
@@ -318,7 +322,7 @@ class TestMetrThresholds:
         )
         assert claude_result is None  # 70 < 90 opus threshold
         assert codex_result is not None
-        assert codex_result.model_key == "gpt_6_astra"
+        assert codex_result.model_key == "gpt_6_2_astra"
         assert codex_result.threshold_minutes == pytest.approx(90.0)
 
     @pytest.mark.parametrize(
