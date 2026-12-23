@@ -66,10 +66,10 @@ the research band instead of the flat brainstorm band.
 
 Current provenance-labeled local-policy keys include:
 
-- `fable_5_1`, `opus_5_5`
-- `gpt_6_2_astra`, `gpt_6_astra`, `gpt_6_2_sol`, `gpt_6_1_sol`, `gpt_6_sol`, `gpt_6_1_terra`, `gpt_6_luna`
-- `sonnet_5_5`
-- `haiku_4_5`
+- `fable_5_2`, `fable_5_1`, `opus_5_6`, `opus_5_5`
+- `gpt_6_3_astra`, `gpt_6_2_astra`, `gpt_6_astra`, `gpt_6_2_sol`, `gpt_6_1_sol`, `gpt_6_sol`, `gpt_6_1_terra`, `gpt_6_luna`
+- `sonnet_5_6`, `sonnet_5_5`
+- `haiku_5_5`, `haiku_4_5`
 
 Earlier keys such as `opus_4_x`, `opus_4_7`, `opus_4_6`, `opus`,
 `sonnet_4_6`, and `gpt_5` through `gpt_5_5` remain accepted.

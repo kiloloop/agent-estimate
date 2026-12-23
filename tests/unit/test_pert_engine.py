@@ -244,10 +244,15 @@ class TestMetrThresholds:
     @pytest.mark.parametrize(
         ("model_key", "expected_model_key", "expected_threshold"),
         [
-            ("claude", "opus_5_5", 90.0),
+            ("claude", "opus_5_6", 90.0),
+            ("claude_opus", "opus_5_6", 90.0),
+            ("fable", "fable_5_2", 90.0),
+            ("claude_fable", "fable_5_2", 90.0),
+            ("sonnet", "sonnet_5_6", 30.0),
+            ("haiku", "haiku_5_5", 15.0),
             ("opus_4_6", "opus_4_6", 90.0),
-            ("codex", "gpt_6_2_astra", 90.0),
-            ("codex_latest", "gpt_6_2_astra", 90.0),
+            ("codex", "gpt_6_3_astra", 90.0),
+            ("codex_latest", "gpt_6_3_astra", 90.0),
             ("production", "gpt_6_2_sol", 60.0),
             ("gpt-5.3", "gpt_5_3", 60.0),
         ],
@@ -255,16 +260,7 @@ class TestMetrThresholds:
     def test_alias_model_key_resolves_to_threshold_key(
         self, model_key: str, expected_model_key: str, expected_threshold: float
     ) -> None:
-        thresholds = {
-            "opus_5_5": 90.0,
-            "opus_4_6": 90.0,
-            "gpt_6_2_astra": 90.0,
-            "gpt_6_2_sol": 60.0,
-            "gpt_5_3": 60.0,
-        }
-        result = check_metr_threshold(
-            model_key, expected_threshold + 1.0, thresholds=thresholds, fallback_threshold=30.0
-        )
+        result = check_metr_threshold(model_key, expected_threshold + 1.0, fallback_threshold=None)
         assert result is not None
         assert result.model_key == expected_model_key
         assert result.threshold_minutes == pytest.approx(expected_threshold)
@@ -272,11 +268,16 @@ class TestMetrThresholds:
     @pytest.mark.parametrize(
         ("model_id", "expected_model_key", "expected_threshold"),
         [
+            ("claude-fable-5-2", "fable_5_2", 90.0),
             ("claude-fable-5-1", "fable_5_1", 90.0),
+            ("claude-opus-5-6", "opus_5_6", 90.0),
             ("claude-opus-5-5", "opus_5_5", 90.0),
+            ("claude-sonnet-5-6", "sonnet_5_6", 30.0),
             ("claude-sonnet-5-5", "sonnet_5_5", 30.0),
+            ("claude-haiku-5-5", "haiku_5_5", 15.0),
             ("claude-haiku-4-5", "haiku_4_5", 15.0),
             ("claude-haiku-4-5-20251001", "haiku_4_5", 15.0),
+            ("gpt-6.3-astra", "gpt_6_3_astra", 90.0),
             ("gpt-6.2-astra", "gpt_6_2_astra", 90.0),
             ("gpt-6-astra", "gpt_6_astra", 90.0),
             ("gpt-6.2-sol", "gpt_6_2_sol", 60.0),
@@ -300,29 +301,23 @@ class TestMetrThresholds:
         assert sorted(set(_MODEL_KEY_ALIASES.values()) - set(thresholds)) == []
 
     def test_frontier_model_tier_resolves_by_assigned_agent(self) -> None:
-        thresholds = {
-            "opus_5_5": 90.0,
-            "opus_4_6": 90.0,
-            "gpt_6_2_astra": 90.0,
-            "gpt_6_sol": 60.0,
-        }
         claude_result = check_metr_threshold(
             "frontier",
-            70.0,
-            thresholds=thresholds,
+            95.0,
             fallback_threshold=45.0,
             agent_name="Claude",
         )
         codex_result = check_metr_threshold(
             "frontier",
             95.0,
-            thresholds=thresholds,
             fallback_threshold=45.0,
             agent_name="Codex",
         )
-        assert claude_result is None  # 70 < 90 opus threshold
+        assert claude_result is not None
+        assert claude_result.model_key == "opus_5_6"
+        assert claude_result.threshold_minutes == pytest.approx(90.0)
         assert codex_result is not None
-        assert codex_result.model_key == "gpt_6_2_astra"
+        assert codex_result.model_key == "gpt_6_3_astra"
         assert codex_result.threshold_minutes == pytest.approx(90.0)
 
     @pytest.mark.parametrize(

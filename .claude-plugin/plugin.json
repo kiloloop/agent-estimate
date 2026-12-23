@@ -1,7 +1,7 @@
 {
   "name": "agent-estimate",
   "description": "Effort estimation for AI coding agents — PERT three-point estimation with METR reliability thresholds and wave planning",
-  "version": "0.10.1",
+  "version": "0.10.2",
   "author": {
     "name": "Kiloloop"
   },
@@ -11,8 +11,5 @@
   "keywords": ["ai", "agents", "estimation", "pert", "planning", "wave-planning", "metr"],
   "documentationUrl": "https://github.com/kiloloop/agent-estimate#readme",
   "privacyPolicyUrl": "https://github.com/kiloloop/agent-estimate/blob/main/PRIVACY.md",
-  "supportUrl": "https://github.com/kiloloop/agent-estimate/issues",
-  "network": {
-    "hosts": ["api.github.com"]
-  }
+  "supportUrl": "https://github.com/kiloloop/agent-estimate/issues"
 }
