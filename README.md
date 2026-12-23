@@ -27,7 +27,7 @@ The plugin runs the `agent-estimate` command line tool. It needs Python 3.10 or 
 pip install --upgrade agent-estimate
 ```
 
-To estimate GitHub issues by number, the [GitHub CLI](https://cli.github.com) must be installed in the same place and signed in with `gh auth login`. That is easiest on your own computer. Claude Code cloud sessions hosted by Anthropic block this lookup, so describe the task there instead.
+To estimate GitHub issues by number, the [GitHub CLI](https://cli.github.com) must be installed in the same place and signed in with `gh auth login`. That is easiest on your own computer. In Claude Code cloud sessions hosted by Anthropic, this may not work, and it can only reach repositories attached to the session. If it fails, describe the task instead.
 
 ## What it runs, reads, saves and sends
 
