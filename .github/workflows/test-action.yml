@@ -101,6 +101,42 @@ jobs:
             exit 1
           fi
 
+  # The token input governs issue reads, even when the calling job exports its own
+  # token and pins a release that would prefer that one.
+  test-action-token-input-wins:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        version: ['', '0.10.0']
+    env:
+      GITHUB_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Accepted token input
+        uses: ./
+        with:
+          issues: '2'
+          version: ${{ matrix.version }}
+          output-mode: step-output
+      - name: Rejected token input
+        id: rejected
+        continue-on-error: true
+        uses: ./
+        with:
+          issues: '2'
+          version: ${{ matrix.version }}
+          output-mode: step-output
+          token: not-a-real-token
+      - name: Verify the job token was not used instead
+        env:
+          AE_OUTCOME: ${{ steps.rejected.outcome }}
+        run: |
+          if [ "$AE_OUTCOME" != "failure" ]; then
+            echo "::error::rejected token input still fetched the issue (outcome '${AE_OUTCOME}')"
+            exit 1
+          fi
+
   test-action-summary:
     runs-on: ubuntu-latest
     steps:

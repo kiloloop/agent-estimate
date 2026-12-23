@@ -1,4 +1,4 @@
-registry_version: "v0.9-policy-2"
+registry_version: "v0.10-policy-3"
 models:
   fable_5_1:
     display_name: "Fable 5.1"
@@ -14,6 +14,13 @@ models:
     source: "agent-estimate default reliability policy"
     source_version: "v0.9-policy-1"
     as_of: "2026-09-28"
+  gpt_6_2_astra:
+    display_name: "GPT-6.2 Astra"
+    p80_minutes: 90
+    basis: local-policy
+    source: "agent-estimate default reliability policy"
+    source_version: "v0.10-policy-3"
+    as_of: "2026-11-18"
   gpt_6_astra:
     display_name: "GPT-6 Astra"
     p80_minutes: 90
@@ -21,6 +28,13 @@ models:
     source: "agent-estimate default reliability policy"
     source_version: "v0.9-policy-1"
     as_of: "2026-09-28"
+  gpt_6_2_sol:
+    display_name: "GPT-6.2 Sol"
+    p80_minutes: 60
+    basis: local-policy
+    source: "agent-estimate default reliability policy"
+    source_version: "v0.10-policy-2"
+    as_of: "2026-11-18"
   gpt_6_1_sol:
     display_name: "GPT-6.1 Sol"
     p80_minutes: 60
@@ -42,6 +56,13 @@ models:
     source: "agent-estimate default reliability policy"
     source_version: "v0.9-policy-1"
     as_of: "2026-09-28"
+  gpt_6_1_terra:
+    display_name: "GPT-6.1 Terra"
+    p80_minutes: 30
+    basis: local-policy
+    source: "agent-estimate default reliability policy"
+    source_version: "v0.10-policy-1"
+    as_of: "2026-10-31"
   gpt_6_luna:
     display_name: "GPT-6 Luna"
     p80_minutes: 15

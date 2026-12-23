@@ -34,7 +34,7 @@ MULTI_AGENT_TASKS = [
 HEADLINE_LINES = [
     "| Expected case | 75.4m |",
     "| Compression ratio | 6.28x |",
-    "Work estimate (60.4m) exceeds gpt_6_1_sol local reliability policy (unmeasured) (60m)",
+    "Work estimate (60.4m) exceeds gpt_6_2_sol local reliability policy (unmeasured) (60m)",
 ]
 
 runner = CliRunner()

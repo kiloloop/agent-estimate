@@ -67,7 +67,7 @@ the research band instead of the flat brainstorm band.
 Current provenance-labeled local-policy keys include:
 
 - `fable_5_1`, `opus_5_5`
-- `gpt_6_astra`, `gpt_6_1_sol`, `gpt_6_sol`, `gpt_6_luna`
+- `gpt_6_2_astra`, `gpt_6_astra`, `gpt_6_2_sol`, `gpt_6_1_sol`, `gpt_6_sol`, `gpt_6_1_terra`, `gpt_6_luna`
 - `sonnet_5_5`
 - `haiku_4_5`
 
@@ -123,8 +123,9 @@ modifiers:
 
 ## Notes
 
-- Requires `agent-estimate` installed: `pip install agent-estimate` or
-  `pip install -e '.[dev]'` in this repo.
+- Requires the `agent-estimate` CLI
+  ([install steps](https://github.com/kiloloop/agent-estimate#manual)).
+  `--issues` also requires the GitHub CLI (`gh`), signed in.
 - Default config uses bundled `default_agents.yaml`.
 - Estimates are generic priors. User-local `validate` and `calibrate` should tune
   them against local SQLite history over time.

@@ -166,8 +166,6 @@ class TestEstimateModifierFlags:
         assert "spec 0.60 x warm 0.50 x fit 1.10 = 0.33" in result.output
 
     def test_modifier_flags_work_with_issues_input(self, monkeypatch) -> None:
-        monkeypatch.delenv("GITHUB_TOKEN", raising=False)
-
         class _FakeGitHubAdapter:
             def fetch_task_descriptions_by_numbers(
                 self, repo: str, issue_numbers: list[int]
@@ -194,50 +192,23 @@ class TestEstimateModifierFlags:
         assert result.exit_code == 0
         assert result.output.count("spec 0.70 x warm 0.60 x fit 1.00 = 0.42") == 2
 
-    def test_issues_input_uses_rest_adapter_when_token_is_set(
-        self,
-        monkeypatch,
-    ) -> None:
-        calls: dict[str, bool] = {}
+    def test_issues_input_without_gh_is_user_facing_error(self, monkeypatch) -> None:
+        def _missing_gh(*args, **kwargs):
+            raise FileNotFoundError("gh")
 
-        class _FakeRestAdapter:
-            def fetch_task_descriptions_by_numbers(
-                self, repo: str, issue_numbers: list[int]
-            ) -> list[str]:
-                assert repo == "kiloloop/agent-estimate"
-                assert issue_numbers == [11]
-                calls["rest"] = True
-                return ["Add tests"]
-
-        class _UnexpectedGhAdapter:
-            def fetch_task_descriptions_by_numbers(
-                self, repo: str, issue_numbers: list[int]
-            ) -> list[str]:
-                raise AssertionError("gh CLI adapter should not be used")
-
-        monkeypatch.setenv("GITHUB_TOKEN", "test-token")
-        monkeypatch.setattr(estimate_command, "GitHubRestAdapter", _FakeRestAdapter)
-        monkeypatch.setattr(estimate_command, "GitHubGhCliAdapter", _UnexpectedGhAdapter)
-
-        result = runner.invoke(
-            app,
-            [
-                "estimate",
-                "--issues",
-                "11",
-                "--repo",
-                "kiloloop/agent-estimate",
-            ],
+        monkeypatch.setattr(
+            "agent_estimate.adapters.github_ghcli.subprocess.run", _missing_gh
         )
-
-        assert result.exit_code == 0
-        assert calls == {"rest": True}
+        result = runner.invoke(
+            app, ["estimate", "--issues", "11", "--repo", "kiloloop/agent-estimate"]
+        )
+        assert result.exit_code != 0
+        assert "gh CLI not found" in result.output
+        assert "gh auth login" in result.output
 
     def test_modifier_out_of_range_with_issues_is_user_facing_error(
         self, monkeypatch
     ) -> None:
-        monkeypatch.delenv("GITHUB_TOKEN", raising=False)
-
         class _FakeGitHubAdapter:
             def fetch_task_descriptions_by_numbers(
                 self, repo: str, issue_numbers: list[int]
