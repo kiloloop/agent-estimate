@@ -11,8 +11,5 @@
   "keywords": ["ai", "agents", "estimation", "pert", "planning", "wave-planning", "metr"],
   "documentationUrl": "https://github.com/kiloloop/agent-estimate#readme",
   "privacyPolicyUrl": "https://github.com/kiloloop/agent-estimate/blob/main/PRIVACY.md",
-  "supportUrl": "https://github.com/kiloloop/agent-estimate/issues",
-  "network": {
-    "hosts": ["api.github.com"]
-  }
+  "supportUrl": "https://github.com/kiloloop/agent-estimate/issues"
 }
