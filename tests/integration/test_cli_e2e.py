@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import re
+import subprocess
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -191,6 +192,24 @@ class TestEstimateModifierFlags:
         )
         assert result.exit_code == 0
         assert result.output.count("spec 0.70 x warm 0.60 x fit 1.00 = 0.42") == 2
+
+    def test_issues_input_reads_github_through_gh_rest_calls(self, monkeypatch) -> None:
+        commands: list[list[str]] = []
+
+        def _fake_run(args, **kwargs):
+            commands.append(args)
+            payload = '{"number": 11, "title": "Implement caf\u00e9 login", "body": null}'
+            return subprocess.CompletedProcess(args, 0, payload.encode("utf-8"), b"")
+
+        monkeypatch.setattr("agent_estimate.adapters.github_ghcli.subprocess.run", _fake_run)
+        result = runner.invoke(
+            app, ["estimate", "--issues", "11", "--repo", "ghe.example.com/acme/repo"]
+        )
+        assert result.exit_code == 0, result.output
+        assert "Implement caf\u00e9 login" in result.output
+        assert commands == [
+            ["gh", "api", "--hostname", "ghe.example.com", "repos/acme/repo/issues/11"]
+        ]
 
     def test_issues_input_without_gh_is_user_facing_error(self, monkeypatch) -> None:
         def _missing_gh(*args, **kwargs):

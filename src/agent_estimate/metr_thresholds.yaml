@@ -1,5 +1,12 @@
-registry_version: "v0.10-policy-3"
+registry_version: "v0.10-policy-4"
 models:
+  fable_5_2:
+    display_name: "Fable 5.2"
+    p80_minutes: 90
+    basis: local-policy
+    source: "agent-estimate default reliability policy"
+    source_version: "v0.10-policy-4"
+    as_of: "2026-12-23"
   fable_5_1:
     display_name: "Fable 5.1"
     p80_minutes: 90
@@ -7,6 +14,13 @@ models:
     source: "agent-estimate default reliability policy"
     source_version: "v0.9-policy-1"
     as_of: "2026-09-28"
+  opus_5_6:
+    display_name: "Opus 5.6"
+    p80_minutes: 90
+    basis: local-policy
+    source: "agent-estimate default reliability policy"
+    source_version: "v0.10-policy-4"
+    as_of: "2026-12-23"
   opus_5_5:
     display_name: "Opus 5.5"
     p80_minutes: 90
@@ -14,6 +28,13 @@ models:
     source: "agent-estimate default reliability policy"
     source_version: "v0.9-policy-1"
     as_of: "2026-09-28"
+  gpt_6_3_astra:
+    display_name: "GPT-6.3 Astra"
+    p80_minutes: 90
+    basis: local-policy
+    source: "agent-estimate default reliability policy"
+    source_version: "v0.10-policy-4"
+    as_of: "2026-12-23"
   gpt_6_2_astra:
     display_name: "GPT-6.2 Astra"
     p80_minutes: 90
@@ -49,6 +70,13 @@ models:
     source: "agent-estimate default reliability policy"
     source_version: "v0.9-policy-1"
     as_of: "2026-09-28"
+  sonnet_5_6:
+    display_name: "Sonnet 5.6"
+    p80_minutes: 30
+    basis: local-policy
+    source: "agent-estimate default reliability policy"
+    source_version: "v0.10-policy-4"
+    as_of: "2026-12-23"
   sonnet_5_5:
     display_name: "Sonnet 5.5"
     p80_minutes: 30
@@ -70,6 +98,13 @@ models:
     source: "agent-estimate default reliability policy"
     source_version: "v0.9-policy-1"
     as_of: "2026-09-28"
+  haiku_5_5:
+    display_name: "Haiku 5.5"
+    p80_minutes: 15
+    basis: local-policy
+    source: "agent-estimate default reliability policy"
+    source_version: "v0.10-policy-4"
+    as_of: "2026-12-23"
   haiku_4_5:
     display_name: "Haiku 4.5"
     p80_minutes: 15

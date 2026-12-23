@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.10.2] - 2026-12-23
+
+### Changed
+
+- Fetch `--issues` through GitHub's REST API instead of GraphQL, which Claude Code cloud sessions block ([setup](https://github.com/kiloloop/agent-estimate#manual)).
+- Use Opus 5.6 for the `claude` alias and Claude frontier estimates ([reliability policy defaults](https://github.com/kiloloop/agent-estimate#reliability-policy-defaults)).
+- Point the `fable`, `sonnet` and `haiku` aliases at Fable 5.2, Sonnet 5.6 and Haiku 5.5 ([reliability policy defaults](https://github.com/kiloloop/agent-estimate#reliability-policy-defaults)).
+- Use GPT-6.3 Astra for the Codex aliases and Codex frontier estimates ([reliability policy defaults](https://github.com/kiloloop/agent-estimate#reliability-policy-defaults)).
+
+### Added
+
+- Add 90-minute local reliability policies for Opus 5.6, Fable 5.2 and GPT-6.3 Astra ([reliability policy defaults](https://github.com/kiloloop/agent-estimate#reliability-policy-defaults)).
+- Add a 30-minute local reliability policy for Sonnet 5.6 ([reliability policy defaults](https://github.com/kiloloop/agent-estimate#reliability-policy-defaults)).
+- Add a 15-minute local reliability policy for Haiku 5.5 ([reliability policy defaults](https://github.com/kiloloop/agent-estimate#reliability-policy-defaults)).
+
 ## [0.10.1] - 2026-12-23
 
 ### Changed
@@ -230,6 +245,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Modifier flags: `--warm-context`, `--spec-clarity`, `--issues`
 - PyPI package: `pip install agent-estimate`
 
+[0.10.2]: https://github.com/kiloloop/agent-estimate/releases/tag/v0.10.2
 [0.10.1]: https://github.com/kiloloop/agent-estimate/releases/tag/v0.10.1
 [0.10.0]: https://github.com/kiloloop/agent-estimate/releases/tag/v0.10.0
 [0.9.0]: https://github.com/kiloloop/agent-estimate/releases/tag/v0.9.0

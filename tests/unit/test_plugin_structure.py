@@ -52,9 +52,19 @@ class TestPluginManifest:
         assert data["supportUrl"].startswith("https://")
         assert not {"privacyPolicy", "support"} & data.keys()
 
-    def test_plugin_json_declares_the_only_host_it_reaches(self):
+    def test_plugin_json_uses_only_fields_the_directory_accepted(self):
+        """The directory portal blocks other fields, even some that Claude Code documents.
+
+        Its Validate step accepted these on 2026-12-23 and blocked "network", which
+        `claude plugin validate --profile directory` lets through. Validate a new field
+        in the portal before adding it here.
+        """
         data = json.loads(self.plugin_json.read_text())
-        assert data["network"] == {"hosts": ["api.github.com"]}
+        accepted = {
+            "name", "description", "version", "author", "repository", "homepage",
+            "license", "keywords", "documentationUrl", "privacyPolicyUrl", "supportUrl",
+        }
+        assert not data.keys() - accepted
 
 
 class TestSkillStructure:

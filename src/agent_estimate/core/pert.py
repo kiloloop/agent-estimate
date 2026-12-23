@@ -51,31 +51,40 @@ class _ThresholdRegistry(dict[str, float]):
         self.registry_version = registry_version
 
 _MODEL_KEY_ALIASES: dict[str, str] = {
-    # Current fleet (2026-11)
+    # Current fleet (2026-12)
+    "fable_5_2": "fable_5_2",
+    "fable": "fable_5_2",
+    "claude_fable": "fable_5_2",
     "fable_5_1": "fable_5_1",
-    "fable": "fable_5_1",
-    "claude_fable": "fable_5_1",
+    "opus_5_6": "opus_5_6",
+    "claude": "opus_5_6",
+    "claude_opus": "opus_5_6",
     "opus_5_5": "opus_5_5",
-    "claude": "opus_5_5",
-    "claude_opus": "opus_5_5",
+    "gpt_6_3_astra": "gpt_6_3_astra",
     "gpt_6_2_astra": "gpt_6_2_astra",
     "gpt_6_astra": "gpt_6_astra",
-    "codex": "gpt_6_2_astra",
-    "codex_latest": "gpt_6_2_astra",
+    "codex": "gpt_6_3_astra",
+    "codex_latest": "gpt_6_3_astra",
     "gpt_6_2_sol": "gpt_6_2_sol",
     "gpt_6_1_sol": "gpt_6_1_sol",
     "gpt_6_sol": "gpt_6_sol",
     "production": "gpt_6_2_sol",
+    "sonnet_5_6": "sonnet_5_6",
+    "sonnet": "sonnet_5_6",
     "sonnet_5_5": "sonnet_5_5",
-    "sonnet": "sonnet_5_5",
     "gpt_6_1_terra": "gpt_6_1_terra",
     "gpt_6_luna": "gpt_6_luna",
+    "haiku_5_5": "haiku_5_5",
+    "haiku": "haiku_5_5",
     "haiku_4_5": "haiku_4_5",
-    "haiku": "haiku_4_5",
     # Vendor model ids, as a typed request's execution_profile.model.id carries them
+    "claude_fable_5_2": "fable_5_2",
     "claude_fable_5_1": "fable_5_1",
+    "claude_opus_5_6": "opus_5_6",
     "claude_opus_5_5": "opus_5_5",
+    "claude_sonnet_5_6": "sonnet_5_6",
     "claude_sonnet_5_5": "sonnet_5_5",
+    "claude_haiku_5_5": "haiku_5_5",
     "claude_haiku_4_5": "haiku_4_5",
     "claude_haiku_4_5_20251001": "haiku_4_5",
     # Earlier models
@@ -105,7 +114,7 @@ def _resolve_threshold_model_key(model_key: str, *, agent_name: str | None = Non
     if normalized_model == "frontier" and agent_name:
         normalized_agent = _normalize_model_token(agent_name)
         if "claude" in normalized_agent:
-            return "opus_5_5"
+            return _MODEL_KEY_ALIASES["claude"]
         if "codex" in normalized_agent:
             return _MODEL_KEY_ALIASES["codex"]
 

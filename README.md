@@ -180,19 +180,24 @@ agent-estimate produces three-point [PERT](https://en.wikipedia.org/wiki/Program
 
 | Model | Work limit | Basis | As of |
 |-------|------------|-------|-------|
+| Fable 5.2 | 90 min | Local policy (unmeasured) | 2026-12-23 |
 | Fable 5.1 | 90 min | Local policy (unmeasured) | 2026-09-28 |
+| Opus 5.6 | 90 min | Local policy (unmeasured) | 2026-12-23 |
 | Opus 5.5 | 90 min | Local policy (unmeasured) | 2026-09-28 |
+| GPT-6.3 Astra | 90 min | Local policy (unmeasured) | 2026-12-23 |
 | GPT-6.2 Astra | 90 min | Local policy (unmeasured) | 2026-11-18 |
 | GPT-6 Astra | 90 min | Local policy (unmeasured) | 2026-09-28 |
 | GPT-6.2 Sol | 60 min | Local policy (unmeasured) | 2026-11-18 |
 | GPT-6.1 Sol | 60 min | Local policy (unmeasured) | 2026-10-21 |
 | GPT-6 Sol | 60 min | Local policy (unmeasured) | 2026-09-28 |
+| Sonnet 5.6 | 30 min | Local policy (unmeasured) | 2026-12-23 |
 | Sonnet 5.5 | 30 min | Local policy (unmeasured) | 2026-09-28 |
 | GPT-6.1 Terra | 30 min | Local policy (unmeasured) | 2026-10-31 |
 | GPT-6 Luna | 15 min | Local policy (unmeasured) | 2026-09-28 |
+| Haiku 5.5 | 15 min | Local policy (unmeasured) | 2026-12-23 |
 | Haiku 4.5 | 15 min | Local policy (unmeasured) | 2026-08-23 |
 
-Every row records `basis`, `source`, `source_version`, and `as_of` in `metr_thresholds.yaml`. In registry `v0.10-policy-3`, `codex`, `codex_latest`, and `frontier` for a Codex agent select GPT-6.2 Astra at 90 minutes. The `production` alias selects GPT-6.2 Sol at 60 minutes. The `claude`, `sonnet`, and `haiku` aliases select Opus 5.5, Sonnet 5.5, and Haiku 4.5, respectively. A typed request can select a row directly by vendor model ID, such as `claude-fable-5-1`, `gpt-6.2-astra`, or `gpt-6.2-sol`. Earlier keys (`opus_4_x`, `opus_4_7`, `opus_4_6`, `opus`, `sonnet_4_6`, GPT-5 through GPT-5.5) stay supported. The bundled thinking-level baseline is Claude Code high and Codex extra-high — shift with `--spec-clarity` and `--warm-context` for other setups.
+Every row records `basis`, `source`, `source_version`, and `as_of` in `metr_thresholds.yaml`. In registry `v0.10-policy-4`, `codex`, `codex_latest`, and `frontier` for a Codex agent select GPT-6.3 Astra at 90 minutes. `claude`, `claude_opus`, and `frontier` for a Claude agent select Opus 5.6 at 90 minutes. The `production` alias selects GPT-6.2 Sol at 60 minutes. The `fable`, `sonnet`, and `haiku` aliases select Fable 5.2, Sonnet 5.6, and Haiku 5.5, respectively. A typed request can select a row directly by vendor model ID, such as `claude-opus-5-6`, `gpt-6.3-astra`, or `gpt-6.2-sol`. Earlier keys (`opus_4_x`, `opus_4_7`, `opus_4_6`, `opus`, `sonnet_4_6`, GPT-5 through GPT-5.5) stay supported. The bundled thinking-level baseline is Claude Code high and Codex extra-high — shift with `--spec-clarity` and `--warm-context` for other setups.
 
 ## Examples
 
